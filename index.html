@@ -36,6 +36,15 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 @keyframes fallA{0%{transform:translate(0,0) rotate(-25deg)}100%{transform:translate(-130px,max(130vh,1700px)) rotate(190deg)}}
 @keyframes fallB{0%{transform:translate(0,0) rotate(20deg)}100%{transform:translate(150px,max(130vh,1700px)) rotate(-210deg)}}
 @keyframes fallC{0%{transform:translate(0,0) rotate(-7deg)}100%{transform:translate(50px,max(130vh,1700px)) rotate(9deg)}}
+.bingo-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);grid-template-rows:auto auto auto 1fr auto;column-gap:64px;row-gap:20px}
+.bingo-play{display:contents}
+.bingo-head{grid-column:1;grid-row:1}
+.bingo-status{grid-column:1;grid-row:2}
+.bingo-actions{grid-column:1;grid-row:3}
+.bingo-note{grid-column:1;grid-row:4}
+.bingo-board{grid-column:2;grid-row:1/span 4}
+.bingo-legend{grid-column:2;grid-row:5}
+@media (max-width:999px){.bingo-layout{display:flex;flex-direction:column;gap:20px}.bingo-play{display:flex;flex-direction:column;gap:16px}.bingo-status{position:sticky;top:8px;z-index:6;min-height:112px!important;padding:14px 18px!important;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.08)}.bingo-status>span:first-child{font-size:24px!important}}
 .only-touch{display:none}
 @media (hover:none){.only-hover{display:none}.only-touch{display:inline}}
 @media (max-width:520px){#bingo>section{padding-left:16px!important;padding-right:16px!important}#bingo-grid,#bingo-letters{gap:6px!important}#bingo-grid button{padding:2px!important;border-radius:10px!important}}
@@ -68,36 +77,33 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </header>
 </div>
 <div class="screen" id="bingo" tabindex="-1">
-<section class="bingo-fx" style="position: relative; overflow: hidden; width: 100%; min-height: 100vh; min-height: 100svh; box-sizing: border-box; padding: 48px 32px 28px; display: flex; flex-direction: column; align-items: center; gap: 24px; background: #FFFFFF; color: #111111; font-family: Inter, system-ui, sans-serif">
+<section class="bingo-fx" style="position: relative; overflow: hidden; overflow: clip; width: 100%; min-height: 100vh; min-height: 100svh; box-sizing: border-box; padding: 48px 32px 28px; display: flex; flex-direction: column; align-items: center; gap: 24px; background: #FFFFFF; color: #111111; font-family: Inter, system-ui, sans-serif">
 
 <div class="confetti" id="bingo-fx" aria-hidden="true" hidden style="position: absolute; inset: 0; z-index: 20; overflow: hidden; pointer-events: none"></div>
 
-<div style="flex: 1; width: 100%; max-width: 1120px; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 40px 64px">
+<div class="bingo-layout" style="width: 100%; max-width: 1120px; margin: auto 0">
 
-<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div class="bingo-head" style="min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent)">Breach bingo</p>
 <h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em">Ever used one of these?</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3C4043">Tap every service, product or app you have used. Each one has had a data breach. Five in a row wins, and nobody wants to win.</p>
-<div aria-live="polite" style="box-sizing: border-box; min-height: 176px; border: 1px solid #111111; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: center; gap: 8px">
+</div>
+
+<div class="bingo-play">
+<div class="bingo-status" aria-live="polite" style="box-sizing: border-box; min-height: 176px; border: 1px solid #111111; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: center; gap: 8px">
 <span style="align-self: flex-start; transform-origin: left center; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 32px; line-height: 1.1; color: #111111; animation: none" id="bingo-head">Nothing tapped yet</span>
 <span style="font-size: 16px; line-height: 1.5; color: #3C4043" id="bingo-msg">The centre square is free, because living here counts.</span>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<button type="button" id="bingo-deal" style="min-height: 44px; padding: 0 20px; border: 1.5px solid #111111; border-radius: 22px; background: #111111; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Deal me another</button>
-<button type="button" id="bingo-reset" style="min-height: 44px; padding: 0 20px; border: 1.5px solid #111111; border-radius: 22px; background: #FFFFFF; color: #111111; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Pretend it never happened</button>
-</div>
-<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #5F6368">Nothing you tap leaves this page. Using a service does not prove your record was in its breach, because that depends on when you were a customer.</p>
-</div>
-
-<div style="flex: 1 1 420px; min-width: 0; max-width: 520px; display: flex; flex-direction: column; gap: 12px">
+<noscript><p style="margin: 0; font-size: 14px; color: #5F6368">The bingo needs JavaScript. The rest of the page works without it.</p></noscript>
+<div class="bingo-board" style="min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <div aria-hidden="true" id="bingo-letters" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 28px; line-height: 1; text-align: center">
 <span>B</span><span>I</span><span>N</span><span>G</span><span>O</span>
 </div>
 <div id="bingo-grid" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
 <div class="cell" data-i="0" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 27.7cqw)">Canva</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2019</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 27.7cqw)">Canva</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2019</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: calc(100% + 8px); bottom: auto; left: 0; right: auto; transform: none; width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -110,8 +116,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="1" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 19.8cqw)">Dymocks</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2023</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 19.8cqw)">Dymocks</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2023</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: calc(100% + 8px); bottom: auto; left: 0; right: auto; transform: none; width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -124,8 +130,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="2" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 23.1cqw)">Qantas</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2025</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 23.1cqw)">Qantas</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2025</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: calc(100% + 8px); bottom: auto; left: 50%; right: auto; transform: translateX(-50%); width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -138,8 +144,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="3" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 27.7cqw)">iiNet</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2025</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 27.7cqw)">iiNet</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2025</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: calc(100% + 8px); bottom: auto; left: auto; right: 0; transform: none; width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -152,8 +158,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="4" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 23.1cqw)">MyDeal</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2022</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 23.1cqw)">MyDeal</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2022</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: calc(100% + 8px); bottom: auto; left: auto; right: 0; transform: none; width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -166,8 +172,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="5" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 27.7cqw)">Stake</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2026</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 27.7cqw)">Stake</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2026</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: calc(100% + 8px); bottom: auto; left: 0; right: auto; transform: none; width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -180,8 +186,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="6" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 11.6cqw)">Ticketmaster</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2024</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 11.6cqw)">Ticketmaster</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2024</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: calc(100% + 8px); bottom: auto; left: 0; right: auto; transform: none; width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -194,8 +200,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="7" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 17.3cqw)">E-script</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2024</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 17.3cqw)">E-script</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2024</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: calc(100% + 8px); bottom: auto; left: 50%; right: auto; transform: translateX(-50%); width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -208,8 +214,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="8" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 12.6cqw)">Service NSW</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2020</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 12.6cqw)">Service NSW</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2020</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: calc(100% + 8px); bottom: auto; left: auto; right: 0; transform: none; width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -222,8 +228,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="9" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 19.8cqw)">Revolut</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2026</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 19.8cqw)">Revolut</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2026</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: calc(100% + 8px); bottom: auto; left: auto; right: 0; transform: none; width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -236,8 +242,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="10" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 19.8cqw)">Woolies</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2026</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 19.8cqw)">Woolies</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2026</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: auto; bottom: calc(100% + 8px); left: 0; right: auto; transform: none; width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -250,8 +256,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="11" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 27.7cqw)">Optus</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2022</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 27.7cqw)">Optus</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2022</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: auto; bottom: calc(100% + 8px); left: 0; right: auto; transform: none; width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -264,8 +270,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="12" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="true" disabled style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #111111; color: #FFFFFF; border: 1.5px solid #111111; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 34.7cqw)">FREE</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">You live here</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 34.7cqw)">FREE</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">You live here</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: auto; bottom: calc(100% + 8px); left: 50%; right: auto; transform: translateX(-50%); width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -278,8 +284,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="13" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 17.3cqw)">Medibank</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2022</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 17.3cqw)">Medibank</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2022</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: auto; bottom: calc(100% + 8px); left: auto; right: 0; transform: none; width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -292,8 +298,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="14" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 19.8cqw)">AusPost</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2026</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 19.8cqw)">AusPost</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2026</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: auto; bottom: calc(100% + 8px); left: auto; right: 0; transform: none; width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -306,8 +312,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="15" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 23.1cqw)">Nissan</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2023</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 23.1cqw)">Nissan</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2023</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: auto; bottom: calc(100% + 8px); left: 0; right: auto; transform: none; width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -320,8 +326,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="16" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 13.9cqw)">Super fund</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2025</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 13.9cqw)">Super fund</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2025</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: auto; bottom: calc(100% + 8px); left: 0; right: auto; transform: none; width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -334,8 +340,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="17" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 17.3cqw)">Latitude</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2023</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 17.3cqw)">Latitude</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2023</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: auto; bottom: calc(100% + 8px); left: 50%; right: auto; transform: translateX(-50%); width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -348,8 +354,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="18" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 23.1cqw)">PageUp</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2018</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 23.1cqw)">PageUp</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2018</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: auto; bottom: calc(100% + 8px); left: auto; right: 0; transform: none; width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -362,8 +368,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="19" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 19.8cqw)">PetSure</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2026</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 19.8cqw)">PetSure</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2026</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: auto; bottom: calc(100% + 8px); left: auto; right: 0; transform: none; width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -376,8 +382,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="20" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 34.7cqw)">ASOS</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2026</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 34.7cqw)">ASOS</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2026</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: auto; bottom: calc(100% + 8px); left: 0; right: auto; transform: none; width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -390,8 +396,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="21" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 13.9cqw)">Vic school</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2026</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 13.9cqw)">Vic school</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2026</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: auto; bottom: calc(100% + 8px); left: 0; right: auto; transform: none; width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -404,8 +410,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="22" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 23.1cqw)">Origin</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2026</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 23.1cqw)">Origin</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2026</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: auto; bottom: calc(100% + 8px); left: 50%; right: auto; transform: translateX(-50%); width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -418,8 +424,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="23" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 27.7cqw)">Quest</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2026</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 27.7cqw)">Quest</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2026</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: auto; bottom: calc(100% + 8px); left: auto; right: 0; transform: none; width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -432,8 +438,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 </div>
 <div class="cell" data-i="24" style="position: relative; z-index: auto; container-type: inline-size; min-width: 0">
 <button type="button" aria-pressed="false" style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 4px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #FFFFFF; color: #111111; border: 1.5px solid #C9C9C9; animation: none">
-<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(15px, 34.7cqw)">MIFF</span>
-<span style="font-size: clamp(10px, 2.2vw, 12px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2026</span>
+<span style="font-weight: 600; line-height: 1.15; text-align: center; white-space: nowrap; font-size: min(max(15px, 13cqw), 34.7cqw)">MIFF</span>
+<span style="font-size: clamp(10px, 12.5cqw, 16px); line-height: 1.2; text-align: center; color: inherit; opacity: 0.75">2026</span>
 </button>
 
 <div role="tooltip" class="tip" hidden style="position: absolute; top: auto; bottom: calc(100% + 8px); left: auto; right: 0; transform: none; width: 230px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: #111111; color: #FFFFFF; text-align: left; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 4px; animation: tipIn 0.15s ease both">
@@ -445,9 +451,15 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 
 </div>
 </div>
-<noscript><p style="margin: 0; font-size: 14px; color: #5F6368">The bingo needs JavaScript. The rest of the page works without it.</p></noscript>
-<p style="margin: 4px 0 0; font-size: 13px; line-height: 1.6; color: #5F6368"><span class="only-hover">Rest the pointer on a square to see the numbers.</span><span class="only-touch">Tap a square to see the numbers.</span> Woolies includes Everyday Rewards. E-script means a prescription sent through MediSecure. Medibank includes ahm. PageUp ran job application sites for large employers. Super fund covers the 2025 login attacks on several large funds. Vic school means a Victorian government school.</p>
 </div>
+<div class="bingo-actions" style="display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" id="bingo-deal" style="min-height: 44px; padding: 0 20px; border: 1.5px solid #111111; border-radius: 22px; background: #111111; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Deal me another</button>
+<button type="button" id="bingo-reset" style="min-height: 44px; padding: 0 20px; border: 1.5px solid #111111; border-radius: 22px; background: #FFFFFF; color: #111111; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Pretend it never happened</button>
+</div>
+</div>
+
+<p class="bingo-note" style="margin: 0; font-size: 14px; line-height: 1.6; color: #5F6368">Nothing you tap leaves this page. Using a service does not prove your record was in its breach, because that depends on when you were a customer.</p>
+<p class="bingo-legend" style="margin: 0; font-size: 13px; line-height: 1.6; color: #5F6368"><span class="only-hover">Rest the pointer on a square to see the numbers.</span><span class="only-touch">Tap a square to see the numbers.</span> Woolies includes Everyday Rewards. E-script means a prescription sent through MediSecure. Medibank includes ahm. PageUp ran job application sites for large employers. Super fund covers the 2025 login attacks on several large funds. Vic school means a Victorian government school.</p>
 
 </div>
 
@@ -539,274 +551,310 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3C4043">Counts are the people or records each organisation reported. The bar shows that count as a share of 28 million residents. Every row links to its source. Before 2022, a headline breach meant tens or hundreds of thousands of people.</p>
 </div>
 <div style="display: flex; flex-direction: column; border-top: 1px solid #111111">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; gap: 20px; align-items: baseline">
+<div style="display: flex; align-items: baseline; gap: 20px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
 <span style="flex: 0 0 44px; font-size: 14px; color: #5F6368; font-variant-numeric: tabular-nums">2026</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 18px; font-weight: 600">Woolworths Group</span>
 <span style="font-size: 14px; line-height: 1.5; color: #5F6368">Names, birth dates, addresses, emails, phone numbers, rewards card numbers</span>
 <span style="font-size: 13px; line-height: 1.5; color: #5F6368">Source: <a href="https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html" target="_blank" rel="noopener" style="color: #3C4043; text-decoration: underline">Woolworths Group statement</a></span>
 </div>
-</div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 16px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
 <span style="flex: 0 0 150px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">14M records</span>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; align-items: center; gap: 16px">
 <div aria-hidden="true" style="flex: 1; height: 8px; border-radius: 4px; background: #F1F1F1"><div style="width: 50%; height: 8px; border-radius: 4px; background: var(--accent)"></div></div>
 <span style="flex: 0 0 44px; text-align: right; font-size: 14px; color: #3C4043; font-variant-numeric: tabular-nums">50%</span>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; gap: 20px; align-items: baseline">
+</div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 20px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
 <span style="flex: 0 0 44px; font-size: 14px; color: #5F6368; font-variant-numeric: tabular-nums">2026</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 18px; font-weight: 600">Australia Post</span>
 <span style="font-size: 14px; line-height: 1.5; color: #5F6368">Customer names, addresses and email addresses</span>
 <span style="font-size: 13px; line-height: 1.5; color: #5F6368">Source: <a href="https://ia.acs.org.au/article/2026/data-of-5m-australians-taken-in-auspost-breach.html" target="_blank" rel="noopener" style="color: #3C4043; text-decoration: underline">ACS Information Age</a></span>
 </div>
-</div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 16px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
 <span style="flex: 0 0 150px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">5M</span>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; align-items: center; gap: 16px">
 <div aria-hidden="true" style="flex: 1; height: 8px; border-radius: 4px; background: #F1F1F1"><div style="width: 18%; height: 8px; border-radius: 4px; background: var(--accent)"></div></div>
 <span style="flex: 0 0 44px; text-align: right; font-size: 14px; color: #3C4043; font-variant-numeric: tabular-nums">18%</span>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; gap: 20px; align-items: baseline">
+</div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 20px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
 <span style="flex: 0 0 44px; font-size: 14px; color: #5F6368; font-variant-numeric: tabular-nums">2026</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 18px; font-weight: 600">Origin Energy</span>
 <span style="font-size: 14px; line-height: 1.5; color: #5F6368">Names, addresses, birth dates and phone numbers, with some card and bank details</span>
 <span style="font-size: 13px; line-height: 1.5; color: #5F6368">Source: <a href="https://www.sbs.com.au/news/article/origin-data-breach-customers/8immypep2" target="_blank" rel="noopener" style="color: #3C4043; text-decoration: underline">SBS News</a></span>
 </div>
-</div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 16px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
 <span style="flex: 0 0 150px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">0.9M</span>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; align-items: center; gap: 16px">
 <div aria-hidden="true" style="flex: 1; height: 8px; border-radius: 4px; background: #F1F1F1"><div style="width: 3%; height: 8px; border-radius: 4px; background: var(--accent)"></div></div>
 <span style="flex: 0 0 44px; text-align: right; font-size: 14px; color: #3C4043; font-variant-numeric: tabular-nums">3%</span>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; gap: 20px; align-items: baseline">
+</div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 20px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
 <span style="flex: 0 0 44px; font-size: 14px; color: #5F6368; font-variant-numeric: tabular-nums">2025</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 18px; font-weight: 600">Qantas</span>
 <span style="font-size: 14px; line-height: 1.5; color: #5F6368">Names, emails and frequent flyer details. Addresses, birth dates or phone numbers for some</span>
 <span style="font-size: 13px; line-height: 1.5; color: #5F6368">Source: <a href="https://www.sbs.com.au/news/article/nearly-six-million-qantas-records-held-in-hacked-system-airline-says/6vgwy3x0b" target="_blank" rel="noopener" style="color: #3C4043; text-decoration: underline">SBS News</a></span>
 </div>
-</div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 16px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
 <span style="flex: 0 0 150px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">5.7M</span>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; align-items: center; gap: 16px">
 <div aria-hidden="true" style="flex: 1; height: 8px; border-radius: 4px; background: #F1F1F1"><div style="width: 20%; height: 8px; border-radius: 4px; background: var(--accent)"></div></div>
 <span style="flex: 0 0 44px; text-align: right; font-size: 14px; color: #3C4043; font-variant-numeric: tabular-nums">20%</span>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; gap: 20px; align-items: baseline">
+</div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 20px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
 <span style="flex: 0 0 44px; font-size: 14px; color: #5F6368; font-variant-numeric: tabular-nums">2024</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 18px; font-weight: 600">MediSecure</span>
 <span style="font-size: 14px; line-height: 1.5; color: #5F6368">Personal and health information from prescriptions</span>
 <span style="font-size: 13px; line-height: 1.5; color: #5F6368">Source: <a href="https://www.oaic.gov.au/newsroom/statement-on-medisecure-breach" target="_blank" rel="noopener" style="color: #3C4043; text-decoration: underline">OAIC statement</a></span>
 </div>
-</div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 16px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
 <span style="flex: 0 0 150px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">12.9M</span>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; align-items: center; gap: 16px">
 <div aria-hidden="true" style="flex: 1; height: 8px; border-radius: 4px; background: #F1F1F1"><div style="width: 46%; height: 8px; border-radius: 4px; background: var(--accent)"></div></div>
 <span style="flex: 0 0 44px; text-align: right; font-size: 14px; color: #3C4043; font-variant-numeric: tabular-nums">46%</span>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; gap: 20px; align-items: baseline">
+</div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 20px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
 <span style="flex: 0 0 44px; font-size: 14px; color: #5F6368; font-variant-numeric: tabular-nums">2023</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 18px; font-weight: 600">Latitude Financial</span>
 <span style="font-size: 14px; line-height: 1.5; color: #5F6368">Customer records, including 7.9M driver licence numbers</span>
 <span style="font-size: 13px; line-height: 1.5; color: #5F6368">Source: <a href="https://www.latitudefinancial.com.au/about-us/media-releases/cybercrime-update-27-03-2023.html" target="_blank" rel="noopener" style="color: #3C4043; text-decoration: underline">Latitude statement</a></span>
 </div>
-</div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 16px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
 <span style="flex: 0 0 150px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">14M records</span>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; align-items: center; gap: 16px">
 <div aria-hidden="true" style="flex: 1; height: 8px; border-radius: 4px; background: #F1F1F1"><div style="width: 50%; height: 8px; border-radius: 4px; background: var(--accent)"></div></div>
 <span style="flex: 0 0 44px; text-align: right; font-size: 14px; color: #3C4043; font-variant-numeric: tabular-nums">50%</span>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; gap: 20px; align-items: baseline">
+</div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 20px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
 <span style="flex: 0 0 44px; font-size: 14px; color: #5F6368; font-variant-numeric: tabular-nums">2022</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 18px; font-weight: 600">Medibank</span>
 <span style="font-size: 14px; line-height: 1.5; color: #5F6368">Personal details and health claims data</span>
 <span style="font-size: 13px; line-height: 1.5; color: #5F6368">Source: <a href="https://www.oaic.gov.au/news/media-centre/oaic-takes-civil-penalty-action-against-medibank" target="_blank" rel="noopener" style="color: #3C4043; text-decoration: underline">OAIC media release</a></span>
 </div>
-</div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 16px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
 <span style="flex: 0 0 150px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">9.7M</span>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; align-items: center; gap: 16px">
 <div aria-hidden="true" style="flex: 1; height: 8px; border-radius: 4px; background: #F1F1F1"><div style="width: 35%; height: 8px; border-radius: 4px; background: var(--accent)"></div></div>
 <span style="flex: 0 0 44px; text-align: right; font-size: 14px; color: #3C4043; font-variant-numeric: tabular-nums">35%</span>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; gap: 20px; align-items: baseline">
+</div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 20px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
 <span style="flex: 0 0 44px; font-size: 14px; color: #5F6368; font-variant-numeric: tabular-nums">2022</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 18px; font-weight: 600">Optus</span>
 <span style="font-size: 14px; line-height: 1.5; color: #5F6368">Home addresses, driver licence and passport numbers</span>
 <span style="font-size: 13px; line-height: 1.5; color: #5F6368">Source: <a href="https://www.oaic.gov.au/news/media-centre/oaic-takes-civil-penalty-action-against-optus" target="_blank" rel="noopener" style="color: #3C4043; text-decoration: underline">OAIC media release</a></span>
 </div>
-</div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 16px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
 <span style="flex: 0 0 150px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">9.5M</span>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; align-items: center; gap: 16px">
 <div aria-hidden="true" style="flex: 1; height: 8px; border-radius: 4px; background: #F1F1F1"><div style="width: 34%; height: 8px; border-radius: 4px; background: var(--accent)"></div></div>
 <span style="flex: 0 0 44px; text-align: right; font-size: 14px; color: #3C4043; font-variant-numeric: tabular-nums">34%</span>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; gap: 20px; align-items: baseline">
+</div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 20px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
 <span style="flex: 0 0 44px; font-size: 14px; color: #5F6368; font-variant-numeric: tabular-nums">2022</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 18px; font-weight: 600">MyDeal (Woolworths)</span>
 <span style="font-size: 14px; line-height: 1.5; color: #5F6368">Names, email addresses, phone numbers and delivery addresses</span>
 <span style="font-size: 13px; line-height: 1.5; color: #5F6368">Source: <a href="https://woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2022/mydeal-data-breach-notification.html" target="_blank" rel="noopener" style="color: #3C4043; text-decoration: underline">Woolworths Group statement</a></span>
 </div>
-</div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 16px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
 <span style="flex: 0 0 150px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">2.2M</span>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; align-items: center; gap: 16px">
 <div aria-hidden="true" style="flex: 1; height: 8px; border-radius: 4px; background: #F1F1F1"><div style="width: 8%; height: 8px; border-radius: 4px; background: var(--accent)"></div></div>
 <span style="flex: 0 0 44px; text-align: right; font-size: 14px; color: #3C4043; font-variant-numeric: tabular-nums">8%</span>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; gap: 20px; align-items: baseline">
+</div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 20px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
 <span style="flex: 0 0 44px; font-size: 14px; color: #5F6368; font-variant-numeric: tabular-nums">2021</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 18px; font-weight: 600">SA Government payroll (Frontier Software)</span>
 <span style="font-size: 14px; line-height: 1.5; color: #5F6368">Names, birth dates, home addresses, tax file numbers and bank details of state employees</span>
 <span style="font-size: 13px; line-height: 1.5; color: #5F6368">Source: <a href="https://hansardsearch.parliament.sa.gov.au/daily/lh/2022-05-18/5" target="_blank" rel="noopener" style="color: #3C4043; text-decoration: underline">SA Parliament Hansard</a></span>
 </div>
-</div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 16px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
 <span style="flex: 0 0 150px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">80,000+</span>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; align-items: center; gap: 16px">
 <div aria-hidden="true" style="flex: 1; height: 8px; border-radius: 4px; background: #F1F1F1"><div style="width: 0.3%; height: 8px; border-radius: 4px; background: var(--accent)"></div></div>
 <span style="flex: 0 0 44px; text-align: right; font-size: 14px; color: #3C4043; font-variant-numeric: tabular-nums">&lt;1%</span>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; gap: 20px; align-items: baseline">
+</div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 20px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
 <span style="flex: 0 0 44px; font-size: 14px; color: #5F6368; font-variant-numeric: tabular-nums">2021</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 18px; font-weight: 600">Facebook</span>
 <span style="font-size: 14px; line-height: 1.5; color: #5F6368">Phone numbers, names, locations and birth dates, scraped before 2019 and posted online in 2021</span>
 <span style="font-size: 13px; line-height: 1.5; color: #5F6368">Source: <a href="https://ia.acs.org.au/article/2021/533-million-facebook-accounts-exposed.html" target="_blank" rel="noopener" style="color: #3C4043; text-decoration: underline">ACS Information Age</a></span>
 </div>
-</div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 16px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
 <span style="flex: 0 0 150px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">7.3M</span>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; align-items: center; gap: 16px">
 <div aria-hidden="true" style="flex: 1; height: 8px; border-radius: 4px; background: #F1F1F1"><div style="width: 26%; height: 8px; border-radius: 4px; background: var(--accent)"></div></div>
 <span style="flex: 0 0 44px; text-align: right; font-size: 14px; color: #3C4043; font-variant-numeric: tabular-nums">26%</span>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; gap: 20px; align-items: baseline">
+</div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 20px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
 <span style="flex: 0 0 44px; font-size: 14px; color: #5F6368; font-variant-numeric: tabular-nums">2020</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 18px; font-weight: 600">Service NSW</span>
 <span style="font-size: 14px; line-height: 1.5; color: #5F6368">Customer documents held in staff email accounts. First estimated at 186,000</span>
 <span style="font-size: 13px; line-height: 1.5; color: #5F6368">Source: <a href="https://www.service.nsw.gov.au/cyber-incident" target="_blank" rel="noopener" style="color: #3C4043; text-decoration: underline">Service NSW</a></span>
 </div>
-</div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 16px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
 <span style="flex: 0 0 150px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">103,000</span>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; align-items: center; gap: 16px">
 <div aria-hidden="true" style="flex: 1; height: 8px; border-radius: 4px; background: #F1F1F1"><div style="width: 0.4%; height: 8px; border-radius: 4px; background: var(--accent)"></div></div>
 <span style="flex: 0 0 44px; text-align: right; font-size: 14px; color: #3C4043; font-variant-numeric: tabular-nums">&lt;1%</span>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; gap: 20px; align-items: baseline">
+</div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 20px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
 <span style="flex: 0 0 44px; font-size: 14px; color: #5F6368; font-variant-numeric: tabular-nums">2019</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 18px; font-weight: 600">Canva</span>
 <span style="font-size: 14px; line-height: 1.5; color: #5F6368">Usernames, names, email addresses and hashed passwords</span>
 <span style="font-size: 13px; line-height: 1.5; color: #5F6368">Source: <a href="https://www.canva.com/help/incident-may24/" target="_blank" rel="noopener" style="color: #3C4043; text-decoration: underline">Canva statement</a></span>
 </div>
-</div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 16px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
 <span style="flex: 0 0 150px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">Up to 139M worldwide</span>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; align-items: center; gap: 16px">
 <div aria-hidden="true" style="flex: 1; height: 8px; border-radius: 4px; background: #F1F1F1"><div style="width: 0%; height: 8px; border-radius: 4px; background: var(--accent)"></div></div>
 <span style="flex: 0 0 44px; text-align: right; font-size: 14px; color: #3C4043; font-variant-numeric: tabular-nums">n/a</span>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; gap: 20px; align-items: baseline">
+</div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 20px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
 <span style="flex: 0 0 44px; font-size: 14px; color: #5F6368; font-variant-numeric: tabular-nums">2019</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 18px; font-weight: 600">Australian National University</span>
 <span style="font-size: 14px; line-height: 1.5; color: #5F6368">Staff and student records, including bank, tax and passport details. Later analysis found far fewer were taken</span>
 <span style="font-size: 13px; line-height: 1.5; color: #5F6368">Source: <a href="https://apo.org.au/node/262171" target="_blank" rel="noopener" style="color: #3C4043; text-decoration: underline">ANU incident report</a></span>
 </div>
-</div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 16px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
 <span style="flex: 0 0 150px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">Up to 200,000</span>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; align-items: center; gap: 16px">
 <div aria-hidden="true" style="flex: 1; height: 8px; border-radius: 4px; background: #F1F1F1"><div style="width: 0.7%; height: 8px; border-radius: 4px; background: var(--accent)"></div></div>
 <span style="flex: 0 0 44px; text-align: right; font-size: 14px; color: #3C4043; font-variant-numeric: tabular-nums">&lt;1%</span>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; gap: 20px; align-items: baseline">
+</div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 20px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
 <span style="flex: 0 0 44px; font-size: 14px; color: #5F6368; font-variant-numeric: tabular-nums">2019</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 18px; font-weight: 600">LandMark White</span>
 <span style="font-size: 14px; line-height: 1.5; color: #5F6368">Names, addresses and contact details in property valuation records</span>
 <span style="font-size: 13px; line-height: 1.5; color: #5F6368">Source: <a href="https://www.itnews.com.au/news/long-share-aust-valuation-firm-hit-by-data-breach-landmark-white-pleads-for-long-share-suspension-519540" target="_blank" rel="noopener" style="color: #3C4043; text-decoration: underline">iTnews</a></span>
 </div>
-</div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 16px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
 <span style="flex: 0 0 150px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">137,500 records</span>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; align-items: center; gap: 16px">
 <div aria-hidden="true" style="flex: 1; height: 8px; border-radius: 4px; background: #F1F1F1"><div style="width: 0.5%; height: 8px; border-radius: 4px; background: var(--accent)"></div></div>
 <span style="flex: 0 0 44px; text-align: right; font-size: 14px; color: #3C4043; font-variant-numeric: tabular-nums">&lt;1%</span>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; gap: 20px; align-items: baseline">
+</div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 20px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
 <span style="flex: 0 0 44px; font-size: 14px; color: #5F6368; font-variant-numeric: tabular-nums">2018</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 18px; font-weight: 600">PageUp</span>
 <span style="font-size: 14px; line-height: 1.5; color: #5F6368">Job applicant details held for large employers. No evidence the data was taken</span>
 <span style="font-size: 13px; line-height: 1.5; color: #5F6368">Source: <a href="https://www.itnews.com.au/news/pageup-security-incident-shows-no-sign-of-exfiltration-494495" target="_blank" rel="noopener" style="color: #3C4043; text-decoration: underline">iTnews</a></span>
 </div>
-</div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 16px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
 <span style="flex: 0 0 150px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">Not confirmed</span>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; align-items: center; gap: 16px">
 <div aria-hidden="true" style="flex: 1; height: 8px; border-radius: 4px; background: #F1F1F1"><div style="width: 0%; height: 8px; border-radius: 4px; background: var(--accent)"></div></div>
 <span style="flex: 0 0 44px; text-align: right; font-size: 14px; color: #3C4043; font-variant-numeric: tabular-nums">n/a</span>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; gap: 20px; align-items: baseline">
+</div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 20px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
 <span style="flex: 0 0 44px; font-size: 14px; color: #5F6368; font-variant-numeric: tabular-nums">2018</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 18px; font-weight: 600">Facebook and Cambridge Analytica</span>
 <span style="font-size: 14px; line-height: 1.5; color: #5F6368">Profile data passed to a third-party app without consent</span>
 <span style="font-size: 13px; line-height: 1.5; color: #5F6368">Source: <a href="https://www.oaic.gov.au/news/media-centre/commissioner-launches-federal-court-action-against-facebook" target="_blank" rel="noopener" style="color: #3C4043; text-decoration: underline">OAIC media release</a></span>
 </div>
-</div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 16px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
 <span style="flex: 0 0 150px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">311,127</span>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; align-items: center; gap: 16px">
 <div aria-hidden="true" style="flex: 1; height: 8px; border-radius: 4px; background: #F1F1F1"><div style="width: 1.1%; height: 8px; border-radius: 4px; background: var(--accent)"></div></div>
 <span style="flex: 0 0 44px; text-align: right; font-size: 14px; color: #3C4043; font-variant-numeric: tabular-nums">1%</span>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; gap: 20px; align-items: baseline">
+</div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 20px; padding: 20px 0; border-bottom: 1px solid #EAEAEA">
 <span style="flex: 0 0 44px; font-size: 14px; color: #5F6368; font-variant-numeric: tabular-nums">2017</span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 18px; font-weight: 600">Uber</span>
 <span style="font-size: 14px; line-height: 1.5; color: #5F6368">Names, email addresses and phone numbers of riders and drivers. Taken in 2016, disclosed in 2017</span>
 <span style="font-size: 13px; line-height: 1.5; color: #5F6368">Source: <a href="https://www.oaic.gov.au/newsroom/uber-found-to-have-interfered-with-privacy" target="_blank" rel="noopener" style="color: #3C4043; text-decoration: underline">OAIC media release</a></span>
 </div>
-</div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 16px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
 <span style="flex: 0 0 150px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">1.2M</span>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; align-items: center; gap: 16px">
 <div aria-hidden="true" style="flex: 1; height: 8px; border-radius: 4px; background: #F1F1F1"><div style="width: 4%; height: 8px; border-radius: 4px; background: var(--accent)"></div></div>
 <span style="flex: 0 0 44px; text-align: right; font-size: 14px; color: #3C4043; font-variant-numeric: tabular-nums">4%</span>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -928,7 +976,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px;b
     }
     var cs = getComputedStyle(btn);
     var room = btn.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 4;
-    return Math.max(6, Math.min(15, Math.floor(room / widths[label] * 1000) / 10)) + 'px';
+    var cap = Math.min(24, Math.max(15, btn.clientWidth * 0.13));
+    return Math.max(6, Math.min(cap, Math.floor(room / widths[label] * 1000) / 10)) + 'px';
   }
 
   function paint() {
